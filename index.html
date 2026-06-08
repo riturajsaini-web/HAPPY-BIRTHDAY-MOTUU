@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Motuu 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#ffe4ec,#fff5f8);
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:4rem;
+color:#d63384;
+}
+
+h2{
+font-size:2rem;
+color:#444;
+}
+
+.btn{
+padding:15px 40px;
+background:#ff5d8f;
+color:white;
+text-decoration:none;
+border-radius:50px;
+margin-top:20px;
+font-size:1.1rem;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.hero{
+background:url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3') center/cover;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(255,255,255,.75);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.script{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+}
+
+.letter{
+max-width:700px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+line-height:1.8;
+}
+
+.envelope{
+width:300px;
+height:200px;
+background:#ff4d6d;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+}
+
+.envelope:before{
+content:'💌';
+font-size:70px;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+width:100%;
+max-width:1000px;
+}
+
+.gallery img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.final{
+background:#ff5d8f;
+color:white;
+}
+
+.final h1{
+color:white;
+}
+
+.wish-btn{
+padding:18px 45px;
+font-size:1.2rem;
+border:none;
+background:#ff5d8f;
+color:white;
+border-radius:50px;
+cursor:pointer;
+}
+
+.music{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+border:none;
+padding:15px;
+border-radius:50%;
+font-size:22px;
+cursor:pointer;
+z-index:1000;
+}
+
+.heart{
+position:fixed;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<button class="music" onclick="music.play()">🎵</button>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+<div class="hero-content">
+<h1>It's Your Day 🎂</h1>
+<h2 class="script">Happy Birthday Motuu ❤️</h2>
+<p>And I made something special for you.</p>
+<a href="#letter" class="btn">YES PLEASE 💖</a>
+</div>
+</section>
+
+<section id="letter">
+<div class="letter">
+<h2 class="script">Dear Motuu 💌</h2>
+
+<p>
+
+Happy Birthday! 🎂✨
+
+You are one of the most amazing friends in my life.
+
+Thank you for all the laughs, memories, support,
+and crazy moments we have shared together.
+
+May this birthday bring you happiness, success,
+good health, and everything you wish for.
+
+Keep smiling and keep shining because the world
+is better with you in it.
+
+<br><br>
+
+Your Best Friend,
+<br>
+❤️ Rituraj
+
+</p>
+</div>
+</section>
+
+<section>
+
+<h1>For You Motuu 💝</h1>
+
+<div class="envelope"
+onclick="alert('Happy Birthday Motuu! 🎂❤️ Have an amazing year ahead!')">
+</div>
+
+</section>
+
+<section>
+
+<h1>Make A Wish ✨</h1>
+
+<p>Close your eyes and make your biggest wish.</p>
+
+<button class="wish-btn"
+onclick="alert('May all your wishes come true ❤️')">
+MAKE A WISH
+</button>
+
+</section>
+
+<section>
+
+<h1>Our Memories 📸</h1>
+
+<div class="gallery">
+
+<img src=""MOTU.jpg" alt="Memory 1">
+
+</div>
+
+</section>
+
+<section class="final">
+
+<h1>Happy Birthday Motuu 🎉</h1>
+
+<p>
+
+Today is all about celebrating YOU.
+
+May your smile never fade,
+your dreams come true,
+and your life be filled with happiness.
+
+Enjoy your special day!
+
+</p>
+
+<h2>- Rituraj ❤️</h2>
+
+</section>
+
+<script>
+
+const music = document.getElementById("music");
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
